@@ -1,0 +1,43 @@
+{
+  "agent_name": "Slack Support Agent",
+  "agent_id": "6988d2911f4ba39f94846e74",
+  "agent_purpose": "Responds to customer queries in Slack channels",
+  "description": "Sub-agent that handles customer support queries posted in Slack channels, providing contextual responses",
+  "response_schema": {
+    "status": "string (success|error)",
+    "result": {
+      "response": "string",
+      "action_taken": "string (optional)",
+      "data": "object (optional, any structured data)",
+      "suggestions": [
+        "string (optional)"
+      ]
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string (ISO)"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "response": "I've completed the task you requested",
+      "action_taken": "Processed the input and generated output",
+      "data": {
+        "key": "value"
+      },
+      "suggestions": [
+        "You might also want to try X"
+      ]
+    },
+    "metadata": {
+      "agent_name": "Slack Support Agent",
+      "timestamp": "2025-01-15T10:30:00Z"
+    }
+  },
+  "is_actual_tested": false,
+  "test_timestamp": null,
+  "test_message_used": "Hello, provide a sample response",
+  "raw_test_response": "Could you please clarify your request? Are you looking for a sample response format for Slack support interactions, or do you have a specific question or scenario in mind? This will help me provide the most relevant example.",
+  "test_error": "Response not valid JSON: Expecting value: line 1 column 1 (char 0)"
+}

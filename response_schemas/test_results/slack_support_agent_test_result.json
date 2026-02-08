@@ -1,0 +1,28 @@
+{
+  "agent_name": "Slack Support Agent",
+  "agent_id": "6988d2911f4ba39f94846e74",
+  "test_message": "A user in the #support Slack channel posted: How do I integrate your API with my existing CRM system?",
+  "expected_purpose": "Responds to customer queries in Slack channels",
+  "timestamp": "2026-02-08T18:17:18.868571",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "error",
+    "result": {
+      "summary": "Failed to send integration instructions to #support due to channel not found.",
+      "data": {
+        "channel": "slack",
+        "slack_channel_id": "#support",
+        "response_message": "I attempted to share integration steps, but it appears the #support channel could not be found or accessed. Please verify the channel ID or contact your administrator.",
+        "thread_ts": null,
+        "action_taken": "message_sent",
+        "sources_used": "OmniServe API Documentation"
+      }
+    },
+    "metadata": {
+      "agent_name": "Slack Support Agent",
+      "timestamp": "2024-06-10T18:06:23Z"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"error\",\n  \"result\": {\n    \"summary\": \"Failed to send integration instructions to #support due to channel not found.\",\n    \"data\": {\n      \"channel\": \"slack\",\n      \"slack_channel_id\": \"#support\",\n      \"response_message\": \"I attempted to share integration steps, but it appears the #support channel could not be found or accessed. Please verify the channel ID or contact your administrator.\",\n      \"thread_ts\": null,\n      \"action_taken\": \"message_sent\",\n      \"sources_used\": \"OmniServe API Documentation\"\n    }\n  },\n  \"metadata\": {\n    \"agent_name\": \"Slack Support Agent\",\n    \"timestamp\": \"2024-06-10T18:06:23Z\"\n  }\n}"
+}

@@ -1,0 +1,43 @@
+{
+  "agent_name": "Email Support Agent",
+  "agent_id": "6988d25fdeec17669ea9123c",
+  "agent_purpose": "Processes incoming support emails, generates comprehensive email responses",
+  "description": "Sub-agent that processes customer support emails, generating comprehensive email responses with proper formatting",
+  "response_schema": {
+    "status": "string (success|error)",
+    "result": {
+      "response": "string",
+      "action_taken": "string (optional)",
+      "data": "object (optional, any structured data)",
+      "suggestions": [
+        "string (optional)"
+      ]
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string (ISO)"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "response": "I've completed the task you requested",
+      "action_taken": "Processed the input and generated output",
+      "data": {
+        "key": "value"
+      },
+      "suggestions": [
+        "You might also want to try X"
+      ]
+    },
+    "metadata": {
+      "agent_name": "Email Support Agent",
+      "timestamp": "2025-01-15T10:30:00Z"
+    }
+  },
+  "is_actual_tested": false,
+  "test_timestamp": null,
+  "test_message_used": "Hello, provide a sample response",
+  "raw_test_response": "I've created a **sample email support response** that demonstrates my capabilities as the Email Support Agent for OmniServe AI.\n\n## Key Features Demonstrated:\n\n\u2705 **Professional Email Structure**\n- Proper greeting and acknowledgment\n- Clear subject line\n- Organized body with headers and bullet points\n- Professional sign-off\n\n\u2705 **Comprehensive Response**\n- Directly addresses customer inquiry\n- Provides detailed product information\n- Includes benefits and features\n- Offers clear next steps\n\n\u2705 **Email Best Practices**\n- Acknowledges the customer's question first\n- Uses formatting (bullets, numbering) for readability\n- Maintains professional yet friendly tone\n- Provides multiple pathways for follow-up\n- Includes contact information\n\n## How I Would Process This:\n\nWhen handling actual customer emails, I would:\n\n1. **Fetch emails** using `GMAIL_FETCH_EMAILS` to retrieve incoming support requests\n2. **Analyze the inquiry** to understand customer needs\n3. **Reference knowledge base** for accurate product/service information\n4. **Generate response** with proper formatting and complete information\n5. **Send reply** using `GMAIL_REPLY_TO_THREAD` (to maintain conversation) or `GMAIL_SEND_EMAIL` (for new inquiries)\n6. **Return structured JSON** with action summary and metadata\n\nWould you like me to demonstrate a specific email scenario or show how I would handle actual Gmail integration?",
+  "test_error": "Response not valid JSON: Expecting value: line 1 column 1 (char 0)"
+}

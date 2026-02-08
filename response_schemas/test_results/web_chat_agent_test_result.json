@@ -1,0 +1,27 @@
+{
+  "agent_name": "Web Chat Agent",
+  "agent_id": "6988d23ccb44c17b23b3c3fa",
+  "test_message": "Hi, I need help understanding your pricing plans and what features are included.",
+  "expected_purpose": "Handles real-time web chat conversations using website knowledge",
+  "timestamp": "2026-02-08T18:17:02.139123",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "error",
+    "result": {
+      "summary": "The knowledge base does not contain information about pricing plans or included features.",
+      "data": {
+        "channel": "web_chat",
+        "response_message": "Thank you for your interest! At the moment, I don't have specific details regarding our pricing plans or the features included in each tier. Would you like me to connect you with a sales representative or provide you with contact information for our team? I'm here to help with any other questions as well!",
+        "confidence_level": "low",
+        "sources_used": "N/A",
+        "follow_up_needed": true
+      }
+    },
+    "metadata": {
+      "agent_name": "Web Chat Agent",
+      "timestamp": "2024-06-13T16:06:40Z"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"error\",\n  \"result\": {\n    \"summary\": \"The knowledge base does not contain information about pricing plans or included features.\",\n    \"data\": {\n      \"channel\": \"web_chat\",\n      \"response_message\": \"Thank you for your interest! At the moment, I don't have specific details regarding our pricing plans or the features included in each tier. Would you like me to connect you with a sales representative or provide you with contact information for our team? I'm here to help with any other questions as well!\",\n      \"confidence_level\": \"low\",\n      \"sources_used\": \"N/A\",\n      \"follow_up_needed\": true\n    }\n  },\n  \"metadata\": {\n    \"agent_name\": \"Web Chat Agent\",\n    \"timestamp\": \"2024-06-13T16:06:40Z\"\n  }\n}"
+}

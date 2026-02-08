@@ -1,0 +1,15 @@
+{
+  "agent_name": "Email Support Agent",
+  "agent_id": "6988d25fdeec17669ea9123c",
+  "test_message": "Customer email: Where is my order? I need shipping status.",
+  "expected_purpose": "Processes incoming support emails, generates comprehensive email responses",
+  "timestamp": "2026-02-08T18:17:30.596144",
+  "is_valid_json": false,
+  "validation_errors": [
+    "Response is not valid JSON: Expecting value: line 1 column 1 (char 0)"
+  ],
+  "actual_response": {
+    "raw_text": "litellm.ContextWindowExceededError: litellm.BadRequestError: AnthropicError - {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"prompt is too long: 225337 tokens > 200000 maximum\"},\"request_id\":\"req_011CXw4V4BvxXCaVNp5JNps3\"}"
+  },
+  "raw_response": "litellm.ContextWindowExceededError: litellm.BadRequestError: AnthropicError - {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"prompt is too long: 225337 tokens > 200000 maximum\"},\"request_id\":\"req_011CXw4V4BvxXCaVNp5JNps3\"}"
+}

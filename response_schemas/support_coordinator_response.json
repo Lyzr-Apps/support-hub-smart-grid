@@ -1,0 +1,63 @@
+{
+  "agent_name": "Support Coordinator",
+  "agent_id": "6988d2ad0e8ce77cf6b1abf6",
+  "agent_purpose": "Routes customer inquiries to appropriate channel agent, maintains conversation context across channels",
+  "description": "Manager agent that coordinates routing of customer inquiries to Web Chat, Email, or Slack support agents based on channel identification",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "summary": "string",
+      "data": {
+        "routed_to": "null",
+        "channel_identified": "null",
+        "routing_reason": "string",
+        "customer_context": "string",
+        "response_delivered": "string",
+        "escalation_needed": "boolean"
+      }
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "error",
+    "result": {
+      "summary": "Cannot route inquiry: channel type is unclear from the message.",
+      "data": {
+        "routed_to": null,
+        "channel_identified": null,
+        "routing_reason": "The provided message does not indicate a channel source (web chat, email, or Slack). Clarification is required to determine appropriate routing.",
+        "customer_context": "No channel, customer, or conversation context was provided with the request.",
+        "response_delivered": "Please specify if your inquiry is coming from web chat, email, or Slack so I can provide the appropriate sample response.",
+        "escalation_needed": false
+      }
+    },
+    "metadata": {
+      "agent_name": "Support Coordinator",
+      "timestamp": "2024-06-12T18:25:44Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-02-08T18:17:58.860799",
+  "test_message_used": "Hello, provide a sample response",
+  "actual_test_response": {
+    "status": "error",
+    "result": {
+      "summary": "Cannot route inquiry: channel type is unclear from the message.",
+      "data": {
+        "routed_to": null,
+        "channel_identified": null,
+        "routing_reason": "The provided message does not indicate a channel source (web chat, email, or Slack). Clarification is required to determine appropriate routing.",
+        "customer_context": "No channel, customer, or conversation context was provided with the request.",
+        "response_delivered": "Please specify if your inquiry is coming from web chat, email, or Slack so I can provide the appropriate sample response.",
+        "escalation_needed": false
+      }
+    },
+    "metadata": {
+      "agent_name": "Support Coordinator",
+      "timestamp": "2024-06-12T18:25:44Z"
+    }
+  }
+}

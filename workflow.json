@@ -1,0 +1,91 @@
+{
+  "workflow_name": "OmniServe AI - Omni Channel Customer Service Platform",
+  "workflow_pattern": "manager-subagent",
+  "description": "Customer initiates contact via any channel -> Manager routes to appropriate channel sub-agent -> Sub-agent retrieves information from website knowledge base -> Response delivered through the originating channel.",
+  "knowledge_base": {
+    "name": "OmniServe Website KB",
+    "rag_id": "6988d22ede7de278e55d2d51",
+    "rag_name": "omniservewebsitekbpx5r",
+    "description": "Knowledge base containing website content for the OmniServe AI omni-channel customer service platform."
+  },
+  "agents": {
+    "manager": {
+      "agent_id": "6988d2ad0e8ce77cf6b1abf6",
+      "name": "Support Coordinator",
+      "type": "manager",
+      "description": "Routes customer inquiries to appropriate channel agent, maintains conversation context across channels, and aggregates responses for consistent support experience.",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "managed_agents": [
+        "6988d23ccb44c17b23b3c3fa",
+        "6988d25fdeec17669ea9123c",
+        "6988d2911f4ba39f94846e74"
+      ]
+    },
+    "sub_agents": [
+      {
+        "agent_id": "6988d23ccb44c17b23b3c3fa",
+        "name": "Web Chat Agent",
+        "type": "sub-agent",
+        "description": "Handles real-time web chat conversations, provides instant responses using website knowledge, maintains conversational tone.",
+        "provider": "OpenAI",
+        "model": "gpt-4.1",
+        "temperature": 0.5,
+        "top_p": 0.95,
+        "tools": ["Website Knowledge Base"],
+        "knowledge_base_id": "6988d22ede7de278e55d2d51"
+      },
+      {
+        "agent_id": "6988d25fdeec17669ea9123c",
+        "name": "Email Support Agent",
+        "type": "sub-agent",
+        "description": "Processes incoming support emails, generates comprehensive email responses with proper formatting.",
+        "provider": "Anthropic",
+        "model": "claude-sonnet-4-5",
+        "temperature": 0.4,
+        "top_p": 1,
+        "tools": ["Website Knowledge Base", "Gmail (Composio)"],
+        "knowledge_base_id": "6988d22ede7de278e55d2d51",
+        "integrations": {
+          "composio": ["GMAIL_FETCH_EMAILS", "GMAIL_SEND_EMAIL", "GMAIL_REPLY_TO_THREAD"]
+        }
+      },
+      {
+        "agent_id": "6988d2911f4ba39f94846e74",
+        "name": "Slack Support Agent",
+        "type": "sub-agent",
+        "description": "Responds to customer queries in Slack channels, handles thread-based conversations.",
+        "provider": "OpenAI",
+        "model": "gpt-4.1",
+        "temperature": 0.5,
+        "top_p": 0.95,
+        "tools": ["Website Knowledge Base", "Slack (Composio)"],
+        "knowledge_base_id": "6988d22ede7de278e55d2d51",
+        "integrations": {
+          "composio": ["SLACK_FETCH_CONVERSATION_HISTORY", "SLACK_SENDS_A_MESSAGE_TO_A_SLACK_CHANNEL"]
+        }
+      }
+    ]
+  },
+  "workflow": {
+    "nodes": [
+      {"id": "input_node", "type": "Input", "label": "Customer Message (Any Channel)", "nodeCategory": "input"},
+      {"id": "support_coordinator", "type": "Agent", "label": "Support Coordinator", "nodeCategory": "agent", "agent_id": "6988d2ad0e8ce77cf6b1abf6"},
+      {"id": "web_chat_agent", "type": "Agent", "label": "Web Chat Agent", "nodeCategory": "agent", "agent_id": "6988d23ccb44c17b23b3c3fa"},
+      {"id": "email_support_agent", "type": "Agent", "label": "Email Support Agent", "nodeCategory": "agent", "agent_id": "6988d25fdeec17669ea9123c"},
+      {"id": "slack_support_agent", "type": "Agent", "label": "Slack Support Agent", "nodeCategory": "agent", "agent_id": "6988d2911f4ba39f94846e74"},
+      {"id": "output_node", "type": "Output", "label": "Channel Response", "nodeCategory": "end"}
+    ],
+    "edges": [
+      {"source": "input_node", "target": "support_coordinator"},
+      {"source": "support_coordinator", "target": "web_chat_agent"},
+      {"source": "support_coordinator", "target": "email_support_agent"},
+      {"source": "support_coordinator", "target": "slack_support_agent"},
+      {"source": "web_chat_agent", "target": "output_node"},
+      {"source": "email_support_agent", "target": "output_node"},
+      {"source": "slack_support_agent", "target": "output_node"}
+    ]
+  }
+}

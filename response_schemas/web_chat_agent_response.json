@@ -1,0 +1,60 @@
+{
+  "agent_name": "Web Chat Agent",
+  "agent_id": "6988d23ccb44c17b23b3c3fa",
+  "agent_purpose": "Handles real-time web chat conversations using website knowledge",
+  "description": "Sub-agent that handles web chat interactions, providing real-time responses to customer queries using the website knowledge base",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "summary": "string",
+      "data": {
+        "channel": "string",
+        "response_message": "string",
+        "confidence_level": "string",
+        "sources_used": "string",
+        "follow_up_needed": "boolean"
+      }
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "summary": "Sample response for a customer web chat inquiry.",
+      "data": {
+        "channel": "web_chat",
+        "response_message": "Hello! Thank you for reaching out to us via web chat. How can I assist you today? Please let me know your question or concern, and I'll be happy to help.",
+        "confidence_level": "high",
+        "sources_used": "No specific knowledge base sources referenced for this general greeting.",
+        "follow_up_needed": false
+      }
+    },
+    "metadata": {
+      "agent_name": "Web Chat Agent",
+      "timestamp": "2024-06-14T12:34:56Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-02-08T18:18:01.676750",
+  "test_message_used": "Hello, provide a sample response",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "summary": "Sample response for a customer web chat inquiry.",
+      "data": {
+        "channel": "web_chat",
+        "response_message": "Hello! Thank you for reaching out to us via web chat. How can I assist you today? Please let me know your question or concern, and I'll be happy to help.",
+        "confidence_level": "high",
+        "sources_used": "No specific knowledge base sources referenced for this general greeting.",
+        "follow_up_needed": false
+      }
+    },
+    "metadata": {
+      "agent_name": "Web Chat Agent",
+      "timestamp": "2024-06-14T12:34:56Z"
+    }
+  }
+}
